@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20/11 vui vẻ 💐</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    background-color: black;
+    color: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 1s ease;
+  }
+
+  .container {
+    text-align: center;
+    z-index: 2;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    animation: fadeIn 2s ease;
+  }
+
+  button {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 1.2em;
+    padding: 10px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background-color: white;
+    color: black;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .flower {
+    position: fixed;
+    top: -50px;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0.7;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container" id="scene1">
+    <h1>20/11 vui vẻ 💖</h1>
+    <button onclick="nextScene()">Tiếp neee ➜</button>
+  </div>
+
+  <div class="container" id="scene2" style="display: none;">
+    <h1>Ngủ ngon nha người đẹpp 🌙</h1>
+  </div>
+
+  <script>
+    // Hiệu ứng hoa rơi
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.textContent = '🌸'; // có thể đổi thành 🌼, 💮, 💐 tùy thích
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (5 + Math.random() * 5) + 's';
+      flower.style.fontSize = (15 + Math.random() * 15) + 'px';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 10000);
+    }
+    setInterval(createFlower, 300);
+
+    // Chuyển cảnh
+    function nextScene() {
+      document.getElementById("scene1").style.display = "none";
+      document.getElementById("scene2").style.display = "block";
+    }
+  </script>
+</body>
+</html>
